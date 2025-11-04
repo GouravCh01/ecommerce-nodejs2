@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - Product Details</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav a, nav form button {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px 20px;
+        }
+
+        .product-detail-container {
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+
+        .product-info h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .product-info p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .product-info form {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-info input[type="number"] {
+            width: 60px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .product-info button {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .product-info button:hover {
+            background-color: #1976D2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f2f2f2;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Product Details</h1>
+        <nav>
+            <a href="/">Home</a>
+            <% if (user) { %>
+                <a href="/cart">Cart</a>
+                <a href="/profile">Profile</a>
+                <form action="/logout" method="POST" style="display:inline;">
+                    <button type="submit">Logout</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            <% } %>
+        </nav>
+    </header>
+
+    <main>
+        <div class="product-detail-container">
+            <div class="product-image">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+            </div>
+            <div class="product-info">
+                <h2><%= product.name %></h2>
+                <p><strong>Price:</strong> $<%= product.price %></p>
+                <p><strong>Description:</strong> <%= product.description %></p>
+
+                <% if (user) { %>
+                    <form action="/cart/add" method="POST">
+                        <input type="hidden" name="productId" value="<%= product._id %>">
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" name="quantity" id="quantity" value="1" min="1">
+                        <button type="submit">Add to Cart</button>
+                    </form>
+                <% } else { %>
+                    <p><a href="/login" style="color:#2196F3; font-weight:bold;">Login</a> to add to cart</p>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My E-Commerce Store</p>
+    </footer>
+</body>
+</html>

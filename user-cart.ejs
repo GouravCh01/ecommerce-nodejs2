@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav a, nav form button {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        main {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            max-width: 800px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table thead {
+            background-color: #1976D2;
+            color: white;
+        }
+
+        table tbody tr {
+            transition: background 0.3s;
+        }
+
+        table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        h3 {
+            max-width: 800px;
+            width: 100%;
+            text-align: right;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form button {
+            padding: 12px 25px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: #1976D2;
+        }
+
+        p.empty-cart {
+            font-size: 18px;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f2f2f2;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Shopping Cart</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/profile">Profile</a>
+            <form action="/logout" method="POST" style="display:inline;">
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <% if (!cart || cart.products.length === 0) { %>
+            <p class="empty-cart">Your cart is empty.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% let total = 0; %>
+                    <% cart.products.forEach(function(item) { %>
+                        <% let subtotal = item.productId.price * item.quantity; %>
+                        <% total += subtotal; %>
+                        <tr>
+                            <td><%= item.productId.name %></td>
+                            <td>$<%= item.productId.price %></td>
+                            <td><%= item.quantity %></td>
+                            <td>$<%= subtotal %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+            <h3>Total: $<%= total %></h3>
+
+            <form action="/checkout" method="POST">
+                <button type="submit">Proceed to Checkout</button>
+            </form>
+        <% } %>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My E-Commerce Store</p>
+    </footer>
+</body>
+</html>

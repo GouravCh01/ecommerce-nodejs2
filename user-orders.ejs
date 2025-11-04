@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav a, nav form button {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        main {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .order-card {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .order-card h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .order-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .order-card th, .order-card td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .order-card thead {
+            background-color: #1976D2;
+            color: white;
+        }
+
+        .order-card tbody tr {
+            transition: background 0.3s;
+        }
+
+        .order-card tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        h4.total {
+            text-align: right;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        p.empty-orders {
+            font-size: 18px;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f2f2f2;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Orders</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cart">Cart</a>
+            <a href="/profile">Profile</a>
+            <form action="/logout" method="POST" style="display:inline;">
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <% if (!orders || orders.length === 0) { %>
+            <p class="empty-orders">You have not placed any orders yet.</p>
+        <% } else { %>
+            <% orders.forEach(function(order) { %>
+                <div class="order-card">
+                    <h3>Order ID: <%= order._id %></h3>
+                    <p>Status: <strong><%= order.status %></strong></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% let total = 0; %>
+                            <% order.products.forEach(function(item) { %>
+                                <% let subtotal = item.price * item.quantity; %>
+                                <% total += subtotal; %>
+                                <tr>
+                                    <td><%= item.productId.name %></td>
+                                    <td>$<%= item.price %></td>
+                                    <td><%= item.quantity %></td>
+                                    <td>$<%= subtotal %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                    <h4 class="total">Total: $<%= total %></h4>
+                </div>
+            <% }); %>
+        <% } %>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My E-Commerce Store</p>
+    </footer>
+</body>
+</html>
